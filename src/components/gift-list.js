@@ -50,7 +50,7 @@ class MnGiftList extends LitElement {
   static properties = {
     abierto: { state: true }, vista: { state: true }, paso: { state: true }, cart: { state: true },
     moneda: { state: true }, tipo: { state: true }, form: { state: true }, avisoMp: { state: true },
-    enviando: { state: true }, error: { state: true }, subida: { state: true }, copiado: { state: true },
+    enviando: { state: true }, registro: { state: true }, error: { state: true }, subida: { state: true }, copiado: { state: true },
   };
 
   createRenderRoot() {
@@ -119,7 +119,7 @@ class MnGiftList extends LitElement {
     if (!this.abierto) return;
     if (this.vista === 'carrito') this.vista = 'lista';
     else if (this.vista === 'flujo') {
-      if (this.paso === 4 || this.enviando) return;
+      if (this.paso >= 4 || this.enviando) return;
       if (this.paso > 1) this.paso -= 1;
       else this.vista = 'carrito';
     } else this.cerrar();
@@ -174,31 +174,50 @@ class MnGiftList extends LitElement {
     } catch {}
   }
 
-  async hacerRegalo() {
-    if (this.enviando) return;
+  /* Registra el regalo en la planilla. Reutiliza el envío en curso. */
+  registrar() {
+    if (this._reg && this.registro !== 'error') return this._reg;
     if (!this.giftId) this.giftId = uuid();
+    this.registro = 'enviando';
+    this._reg = enviar({
+      accion: 'regalo',
+      id: this.giftId,
+      nombre: this.form.nombre.trim(),
+      tipo: this.tipo,
+      participantes: this.tipo === 'compartido' ? this.form.participantes.trim() : '',
+      dedicatoria: this.form.dedicatoria.trim(),
+      metodo: this.form.metodo,
+      moneda: this.moneda,
+      tc: tc(),
+      totalUsd: this.totalUsd,
+      montoMoneda: this.moneda === 'ARS' ? Math.round(this.totalUsd * tc()) : this.totalUsd,
+      items: this.items.map((x) => ({ id: x.id, nombre: x.nombre, destino: x.destino, usd: x.usd })),
+    }).then(
+      () => { this.registro = 'ok'; },
+      (err) => { console.error('[Regalos]', err); this.error = String(err.message || err); this.registro = 'error'; throw err; },
+    );
+    this._reg.catch(() => {});
+    return this._reg;
+  }
+
+  /* "Confirmar": pasa directo a los datos de pago; el registro sigue en segundo plano. */
+  hacerRegalo() {
+    this.error = '';
+    this.registrar();
+    this.paso = 4;
+    this.querySelector('.gl-flow')?.scrollTo(0, 0);
+  }
+
+  async yaHice() {
+    if (this.enviando) return;
     this.enviando = true;
     this.error = '';
     try {
-      await enviar({
-        accion: 'regalo',
-        id: this.giftId,
-        nombre: this.form.nombre.trim(),
-        tipo: this.tipo,
-        participantes: this.tipo === 'compartido' ? this.form.participantes.trim() : '',
-        dedicatoria: this.form.dedicatoria.trim(),
-        metodo: this.form.metodo,
-        moneda: this.moneda,
-        tc: tc(),
-        totalUsd: this.totalUsd,
-        montoMoneda: this.moneda === 'ARS' ? Math.round(this.totalUsd * tc()) : this.totalUsd,
-        items: this.items.map((x) => ({ id: x.id, nombre: x.nombre, destino: x.destino, usd: x.usd })),
-      });
-      this.paso = 4;
+      await this.registrar();
+      this.paso = 5;
       this.querySelector('.gl-flow')?.scrollTo(0, 0);
-    } catch (err) {
-      console.error('[Regalos]', err);
-      this.error = String(err.message || err);
+    } catch {
+      /* el aviso se muestra en el paso 4, con la opción de reintentar */
     } finally {
       this.enviando = false;
     }
@@ -211,6 +230,7 @@ class MnGiftList extends LitElement {
     this.subida = { estado: 'subiendo', nombre: file.name };
     try {
       const { mime, data } = await prepararArchivo(file);
+      await this.registrar();
       await enviar({ accion: 'comprobante', id: this.giftId, mime, data });
       this.subida = { estado: 'ok', nombre: file.name };
     } catch (err) {
@@ -225,6 +245,8 @@ class MnGiftList extends LitElement {
     this.form = { nombre: '', dedicatoria: '', participantes: '', metodo: '' };
     this.avisoMp = false;
     this.giftId = '';
+    this._reg = null;
+    this.registro = '';
     this.subida = null;
     this.error = '';
     this.paso = 1;
@@ -404,13 +426,9 @@ class MnGiftList extends LitElement {
         ${this.fila('Medio de pago', METODOS[f.metodo])}
         ${f.dedicatoria.trim() ? this.fila('Dedicatoria', html`<em>${f.dedicatoria.trim()}</em>`) : ''}
       </dl>
-      ${this.error
-        ? html`<p class="error">No pudimos registrar tu regalo. Probá de nuevo o escribinos por WhatsApp.</p>
-            ${location.search.includes('debug') ? html`<p class="debug">${this.error}</p>` : ''}`
-        : ''}
       <div class="gl-actions">
-        <button type="button" class="btn" ?disabled=${this.enviando} @click=${() => (this.paso = 2)}>Volver</button>
-        <button type="button" class="btn fill" ?disabled=${this.enviando} @click=${this.hacerRegalo}>${this.enviando ? 'Enviando…' : 'Hacer regalo'}</button>
+        <button type="button" class="btn" @click=${() => (this.paso = 2)}>Volver</button>
+        <button type="button" class="btn fill" @click=${this.hacerRegalo}>Confirmar</button>
       </div>
     `;
   }
@@ -446,13 +464,30 @@ class MnGiftList extends LitElement {
           ? html`<p class="error">${s.msg && !s.msg.startsWith('El script') && !s.msg.startsWith('Google') && !s.msg.startsWith('No se pudo') ? s.msg : 'No pudimos subir el comprobante. Probá de nuevo.'}</p>
               ${location.search.includes('debug') ? html`<p class="debug">${s.msg}</p>` : ''}`
           : ''}
-        <button type="button" class="btn fill" ?disabled=${s?.estado === 'subiendo'} @click=${this.listo}>¡Listo!</button>
+        ${this.registro === 'error' && this.error
+          ? html`<p class="error">No pudimos registrar tu regalo. Probá de nuevo o escribinos por WhatsApp.</p>
+              ${location.search.includes('debug') ? html`<p class="debug">${this.error}</p>` : ''}`
+          : ''}
+        <button type="button" class="btn fill" ?disabled=${s?.estado === 'subiendo' || this.enviando} @click=${this.yaHice}>${this.enviando ? 'Enviando…' : '¡Ya hice el regalo!'}</button>
+      </div>
+    `;
+  }
+
+  paso5() {
+    const f = this.form;
+    const comp = this.tipo === 'compartido';
+    const nombres = comp && f.participantes.trim() ? `${f.nombre.trim()} y ${f.participantes.trim()}` : f.nombre.trim();
+    return html`
+      <div class="gl-gracias">
+        <p class="gl-g1">Muchísimas gracias ${nombres}!!</p>
+        <p class="gl-g2">Nos vemos el 13 de febrero. Nos alegra mucho que ${comp ? 'vengan' : 'vengas'}! :)</p>
+        <button type="button" class="btn fill" @click=${this.listo}>Volver a la invitación</button>
       </div>
     `;
   }
 
   flujo() {
-    const titulos = { 1: 'Elegí cómo regalar', 2: 'Tus datos', 3: 'Confirmá tu regalo', 4: 'Datos para transferir' };
+    const titulos = { 1: 'Elegí cómo regalar', 2: 'Tus datos', 3: 'Confirmá tu regalo', 4: 'Datos para transferir', 5: '' };
     return html`
       <div class="gl-flow" role="dialog" aria-modal="true">
         <div class="gl-inner gl-flow-inner">
@@ -460,9 +495,9 @@ class MnGiftList extends LitElement {
             <h2 class="caps title">Regalo para Mili y Nacho</h2>
             ${this.paso < 4 ? html`<button type="button" class="gl-x" aria-label="Cerrar" @click=${() => (this.vista = 'carrito')}>×</button>` : ''}
           </div>
-          ${this.estaciones()}
-          <h3 class="gl-paso">${titulos[this.paso]}</h3>
-          ${[null, this.paso1, this.paso2, this.paso3, this.paso4][this.paso].call(this)}
+          ${this.paso < 5 ? this.estaciones() : ''}
+          ${titulos[this.paso] ? html`<h3 class="gl-paso">${titulos[this.paso]}</h3>` : ''}
+          ${[null, this.paso1, this.paso2, this.paso3, this.paso4, this.paso5][this.paso].call(this)}
         </div>
       </div>
     `;

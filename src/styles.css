@@ -171,7 +171,7 @@ mn-gift-list { display: contents; }
 .gl-gifts { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
 .gl-gift { all: unset; box-sizing: border-box; width: 100%; cursor: pointer; display: flex; align-items: baseline; justify-content: space-between; gap: 18px; padding: 17px 2px; border-bottom: 1px solid var(--line); text-align: left; transition: background 0.25s, color 0.25s, padding 0.25s; }
 .gl-gift .n { font-size: 1.12rem; line-height: 1.3; }
-.gl-gift .p { white-space: nowrap; text-transform: uppercase; letter-spacing: 0.18em; font-size: 0.74rem; color: var(--ink-soft); }
+.gl-gift .p { white-space: nowrap; text-transform: uppercase; letter-spacing: 0.18em; font-size: 0.89rem; font-weight: 700; color: var(--ink-soft); }
 .gl-gift:hover, .gl-gift:focus-visible { background: rgba(90, 93, 74, 0.07); }
 .gl-gift.sel { background: var(--ink); color: var(--bg); padding-left: 12px; padding-right: 12px; }
 .gl-gift.sel .p { color: var(--bg); opacity: 0.85; }
@@ -198,13 +198,13 @@ mn-gift-list { display: contents; }
 .gl-items .n { display: block; font-size: 1.08rem; line-height: 1.3; }
 .gl-items .d { display: block; margin-top: 2px; font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-soft); }
 .gl-items .r { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; text-align: right; }
-.gl-items .p { white-space: nowrap; text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.8rem; }
+.gl-items .p { white-space: nowrap; text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.96rem; font-weight: 700; }
 .gl-moneda { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--line); }
 .gl-moneda button { all: unset; cursor: pointer; text-align: center; padding: 12px 8px; text-transform: uppercase; letter-spacing: 0.22em; font-size: 0.72rem; color: var(--ink-soft); transition: background 0.25s, color 0.25s; }
 .gl-moneda button.on { background: var(--ink); color: var(--bg); }
 .gl-moneda button[disabled] { opacity: 0.35; cursor: default; }
 .gl-total { display: flex; justify-content: space-between; align-items: baseline; padding-top: 4px; }
-.gl-total strong { font-weight: 400; font-size: 1.5rem; }
+.gl-total strong { font-weight: 700; font-size: 1.8rem; }
 .gl-hint { font-style: italic; font-size: 0.92rem; color: var(--ink-soft); }
 
 .gl-actions { display: flex; gap: 12px; margin-top: 6px; }
@@ -248,7 +248,7 @@ mn-gift-list { display: contents; }
 .gl-li em { white-space: nowrap; font-style: normal; font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); align-self: baseline; }
 
 .gl-pagar { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
-.gl-pagar strong { font-weight: 400; font-size: 2.1rem; line-height: 1.1; }
+.gl-pagar strong { font-weight: 700; font-size: 2.5rem; line-height: 1.1; }
 .gl-cuenta { border: 1px solid var(--line); padding: 18px 18px 6px; display: flex; flex-direction: column; gap: 4px; }
 .gl-dato { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 14px 0; border-top: 1px solid var(--line); }
 .gl-cuenta > .caps { padding-bottom: 12px; }
@@ -259,3 +259,9 @@ mn-gift-list { display: contents; }
 .gl-comprobante { max-width: none; text-align: center; margin-top: 8px; }
 .gl-ok { text-align: center; font-style: italic; color: var(--ink-soft); font-size: 0.95rem; word-break: break-word; }
 .gl-flow .error { text-align: center; }
+
+.gl-li em { font-weight: 700; font-size: 0.94rem; }
+.gl-resumen dd strong { font-weight: 700; font-size: 1.3rem; }
+.gl-gracias { display: flex; flex-direction: column; align-items: center; gap: 22px; text-align: center; padding: 40px 0 20px; }
+.gl-g1 { font-family: 'Pinyon Script', cursive; font-size: 2.3rem; line-height: 1.2; }
+.gl-g2 { font-style: italic; font-size: 1.3rem; line-height: 1.5; }
