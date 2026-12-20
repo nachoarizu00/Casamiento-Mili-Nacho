@@ -46,6 +46,6 @@ export const config = {
 
   songs: {
     note: 'Contamos con vos para armar la playlist de la noche.\nSumá una canción acá.\nTodo vale. Bueno, casi todo.',
-    url: 'https://open.spotify.com/playlist/6frb4yQTp98ypOtdxbRgne?si=oLwc2OToTbaHrd_W0aK8zQ&utm_source=copy-link&pi=gisF-SRsTWOrG&pt=51a01106b122c3ea9fad6ee7265e85d3',
+    url: 'https://open.spotify.com/playlist/6frb4yQTp98ypOtdxbRgne?si=uCGrmGZJRTmFDVDvutgneA&utm_source=copy-link&pi=GmqetB-dREK0g',
   },
 };
