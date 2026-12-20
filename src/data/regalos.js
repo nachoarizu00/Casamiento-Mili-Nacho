@@ -232,7 +232,7 @@ export const DESTINOS = [
       },
       {
         "id": "florencia-toscana-busqueda-de-trufas-con-perros-y-almuerzo-en",
-        "nombre": "Búsqueda de trufas con perros y almuerzo en la Toscana",
+        "nombre": "Búsqueda de trufas con almuerzo en la Toscana",
         "usd": 370
       }
     ]
