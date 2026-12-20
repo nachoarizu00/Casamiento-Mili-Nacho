@@ -46,6 +46,22 @@ async function prepararArchivo(file) {
 const iconPersona = svg`<circle cx="12" cy="8" r="3.4" /><path d="M5.5 20c.6-3.8 3.1-5.8 6.5-5.8s5.9 2 6.5 5.8" />`;
 const iconGrupo = svg`<circle cx="12" cy="7.5" r="3" /><circle cx="5.5" cy="9.5" r="2.2" /><circle cx="18.5" cy="9.5" r="2.2" /><path d="M7.5 20c.4-3.4 2.1-5.2 4.5-5.2s4.1 1.8 4.5 5.2M1.5 18.5c.2-2.4 1.6-3.8 3.6-3.8M22.5 18.5c-.2-2.4-1.6-3.8-3.6-3.8" />`;
 
+const KEY = 'mn_regalos_pendientes';
+function leerPendientes() {
+  try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch { return []; }
+}
+function guardarPendiente(p) {
+  try { localStorage.setItem(KEY, JSON.stringify([...leerPendientes().filter((x) => x.id !== p.id), p])); } catch { /* sin almacenamiento */ }
+}
+function quitarPendiente(id) {
+  try { localStorage.setItem(KEY, JSON.stringify(leerPendientes().filter((x) => x.id !== id))); } catch { /* sin almacenamiento */ }
+}
+async function reintentarPendientes() {
+  for (const p of leerPendientes()) {
+    try { await enviar(p); quitarPendiente(p.id); } catch { /* se reintenta en la próxima visita */ }
+  }
+}
+
 class MnGiftList extends LitElement {
   static properties = {
     abierto: { state: true }, vista: { state: true }, paso: { state: true }, cart: { state: true },
@@ -79,6 +95,7 @@ class MnGiftList extends LitElement {
 
   connectedCallback() {
     super.connectedCallback();
+    reintentarPendientes();
     window.addEventListener('hashchange', this._onHash);
     window.addEventListener('keydown', this._onKey);
     this.sync(false);
@@ -179,7 +196,7 @@ class MnGiftList extends LitElement {
     if (this._reg && this.registro !== 'error') return this._reg;
     if (!this.giftId) this.giftId = uuid();
     this.registro = 'enviando';
-    this._reg = enviar({
+    const payload = {
       accion: 'regalo',
       id: this.giftId,
       nombre: this.form.nombre.trim(),
@@ -192,8 +209,10 @@ class MnGiftList extends LitElement {
       totalUsd: this.totalUsd,
       montoMoneda: this.moneda === 'ARS' ? Math.round(this.totalUsd * tc()) : this.totalUsd,
       items: this.items.map((x) => ({ id: x.id, nombre: x.nombre, destino: x.destino, usd: x.usd })),
-    }).then(
-      () => { this.registro = 'ok'; },
+    };
+    this._payload = payload;
+    this._reg = enviar(payload).then(
+      () => { this.registro = 'ok'; quitarPendiente(payload.id); },
       (err) => { console.error('[Regalos]', err); this.error = String(err.message || err); this.registro = 'error'; throw err; },
     );
     this._reg.catch(() => {});
@@ -214,13 +233,16 @@ class MnGiftList extends LitElement {
     this.error = '';
     try {
       await this.registrar();
-      this.paso = 5;
-      this.querySelector('.gl-flow')?.scrollTo(0, 0);
     } catch {
-      /* el aviso se muestra en el paso 4, con la opción de reintentar */
-    } finally {
-      this.enviando = false;
+      /* Si no se pudo registrar ahora, se guarda en el dispositivo y se reintenta solo. */
+      guardarPendiente(this._payload);
     }
+    this.enviando = false;
+    this.error = '';
+    this.paso = 5;
+    this.querySelector('.gl-flow')?.scrollTo(0, 0);
+    clearTimeout(this._t);
+    this._t = setTimeout(() => { if (this.paso === 5) this.listo(); }, 5000);
   }
 
   async subirComprobante(e) {
@@ -240,6 +262,7 @@ class MnGiftList extends LitElement {
   }
 
   listo() {
+    clearTimeout(this._t);
     this.cart = [];
     this.tipo = '';
     this.form = { nombre: '', dedicatoria: '', participantes: '', metodo: '' };
@@ -463,10 +486,6 @@ class MnGiftList extends LitElement {
         ${s?.estado === 'error'
           ? html`<p class="error">${s.msg && !s.msg.startsWith('El script') && !s.msg.startsWith('Google') && !s.msg.startsWith('No se pudo') ? s.msg : 'No pudimos subir el comprobante. Probá de nuevo.'}</p>
               ${location.search.includes('debug') ? html`<p class="debug">${s.msg}</p>` : ''}`
-          : ''}
-        ${this.registro === 'error' && this.error
-          ? html`<p class="error">No pudimos registrar tu regalo. Probá de nuevo o escribinos por WhatsApp.</p>
-              ${location.search.includes('debug') ? html`<p class="debug">${this.error}</p>` : ''}`
           : ''}
         <button type="button" class="btn fill" ?disabled=${s?.estado === 'subiendo' || this.enviando} @click=${this.yaHice}>${this.enviando ? 'Enviando…' : '¡Ya hice el regalo!'}</button>
       </div>

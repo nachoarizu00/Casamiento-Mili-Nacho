@@ -37,7 +37,7 @@ export const config = {
   },
 
   gifts: {
-    note: 'El mejor regalo es que puedan venir y estar con nosotros.\nSi además quisieran ayudarnos con nuestras próximas aventuras, como nuestra luna de miel, pueden elegir algo específico de la lista de regalos, ¡o usar directamente nuestros datos!',
+    note: 'El mejor regalo es que puedan venir y estar con nosotros.\nSi además quisieran ayudarnos con nuestras próximas aventuras, como nuestra luna de miel, pueden elegir algo de nuestra lista de regalos, ¡o usar directamente nuestros datos!',
     boton: 'Ir a lista de regalos',
     intro: 'Nuestro mejor regalo es compartir este día con ustedes. Si además quieren regalarnos algo, los invitamos a ser parte de nuestra luna de miel por Italia.',
     usdToArs: 1630, // 1 USD = 1630 pesos. Se puede actualizar acá en cualquier momento.
