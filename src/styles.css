@@ -269,3 +269,5 @@ mn-gift-list { display: contents; }
 
 .gl-photos { display: block; margin: 0 0 22px; }
 .gl-photos img { aspect-ratio: auto !important; height: auto; object-fit: contain; background: none; max-height: 340px; margin: 0 auto; }
+
+.rsvp-tip { margin: -4px 0 6px; text-align: center; font-style: italic; color: var(--ink-soft); font-size: 1.05rem; line-height: 1.5; text-wrap: balance; }

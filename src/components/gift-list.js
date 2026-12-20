@@ -486,7 +486,7 @@ class MnGiftList extends LitElement {
       ${this.form.metodo === 'mercadopago'
         ? html`<p class="gl-hint">Desde la app de Mercado Pago, elegí “Transferir” e ingresá este alias o CBU.</p>`
         : ''}
-      <p class="note gl-comprobante">Si querés, podés adjuntar el comprobante de pago para que podamos identificar más fácil tu regalo!</p>
+      <p class="note gl-comprobante">Si querés, podés adjuntar el comprobante de pago para que podamos identificar más fácil tu regalo! No te preocupes: es opcional!</p>
       <input id="gl-file" type="file" accept="image/*,application/pdf" hidden @change=${this.subirComprobante} />
       <div class="gl-actions col">
         <button type="button" class="btn" ?disabled=${s?.estado === 'subiendo'} @click=${() => this.querySelector('#gl-file').click()}>

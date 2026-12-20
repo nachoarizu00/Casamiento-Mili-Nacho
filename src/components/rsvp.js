@@ -222,6 +222,10 @@ class MnRsvp extends Section {
           </fieldset>
 
           ${this.asiste === 'si'
+            ? html`<p class="rsvp-tip">¡Qué bueno! Acordate que tenés que scrollear hasta abajo para poner "enviar" :)</p>`
+            : ''}
+
+          ${this.asiste === 'si'
             ? html`<label>Restricciones alimentarias
                 <input name="restricciones" placeholder="Celíaco, vegetariano, alergias…" />
               </label>`
