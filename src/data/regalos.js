@@ -90,6 +90,11 @@ export const DESTINOS = [
         "id": "roma-cena-en-aroma-con-vista-al-coliseo",
         "nombre": "Cena en Aroma, con vista al Coliseo",
         "usd": 500
+      },
+      {
+        "id": "roma-dos-noches-en-el-hotel-delle-nazioni-con-desayuno",
+        "nombre": "Dos noches en el Hotel Delle Nazioni, con desayuno",
+        "usd": 700
       }
     ]
   },
