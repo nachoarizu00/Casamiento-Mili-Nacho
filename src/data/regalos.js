@@ -77,8 +77,8 @@ export const DESTINOS = [
         "usd": 300
       },
       {
-        "id": "roma-una-noche-en-el-hotel-delle-nazioni-con-cena-romantica",
-        "nombre": "Una noche en el Hotel Delle Nazioni, con cena romántica",
+        "id": "roma-una-noche-en-el-hotel-delle-nazioni-con-cena-en-roma-para-2",
+        "nombre": "Una noche en el Hotel Delle Nazioni, con cena en Roma para 2",
         "usd": 350
       },
       {
@@ -139,8 +139,8 @@ export const DESTINOS = [
         "usd": 300
       },
       {
-        "id": "asis-clase-de-cocina-de-umbria-en-casa-de-una-fam",
-        "nombre": "Clase de cocina de Umbría en casa de una familia italiana",
+        "id": "asis-visita-a-vinedo-en-umbria",
+        "nombre": "Visita a viñedo en Umbría",
         "usd": 310
       },
       {
@@ -216,8 +216,8 @@ export const DESTINOS = [
         "usd": 250
       },
       {
-        "id": "florencia-toscana-taller-de-perfumeria-artesanal-en-florencia",
-        "nombre": "Taller de perfumería artesanal en Florencia",
+        "id": "florencia-toscana-taller-de-fotografia-en-florencia",
+        "nombre": "Taller de fotografía en Florencia",
         "usd": 270
       },
       {
