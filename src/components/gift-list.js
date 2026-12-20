@@ -3,7 +3,7 @@ import { DESTINOS } from '../data/regalos.js';
 import { config as c } from '../config.js';
 import { enviar } from '../api.js';
 import { fmtUSD, fmtMoneda } from '../format.js';
-import { sprig } from './base.js';
+import { sprig, icons } from './base.js';
 
 // Pantalla aparte (ruta #regalos-lista): lista de regalos de la luna de miel + recorrido para regalar.
 const HASH = '#regalos-lista';
@@ -136,7 +136,7 @@ class MnGiftList extends LitElement {
     if (!this.abierto) return;
     if (this.vista === 'carrito') this.vista = 'lista';
     else if (this.vista === 'flujo') {
-      if (this.paso >= 4 || this.enviando) return;
+      if (this.paso >= 5 || this.enviando) return;
       if (this.paso > 1) this.paso -= 1;
       else this.vista = 'carrito';
     } else this.cerrar();
@@ -222,6 +222,15 @@ class MnGiftList extends LitElement {
   /* "Confirmar": pasa directo a los datos de pago; el registro sigue en segundo plano. */
   hacerRegalo() {
     this.error = '';
+    const sig = JSON.stringify([this.tipo, this.form, this.moneda, this.cart]);
+    if (this._sig && this._sig !== sig) {
+      // Volvió a editar después de confirmar: se registra como un regalo nuevo con los datos actualizados.
+      this.giftId = '';
+      this._reg = null;
+      this.registro = '';
+      this.subida = null;
+    }
+    this._sig = sig;
     this.registrar();
     this.paso = 4;
     this.querySelector('.gl-flow')?.scrollTo(0, 0);
@@ -269,6 +278,7 @@ class MnGiftList extends LitElement {
     this.avisoMp = false;
     this.giftId = '';
     this._reg = null;
+    this._sig = '';
     this.registro = '';
     this.subida = null;
     this.error = '';
@@ -414,7 +424,7 @@ class MnGiftList extends LitElement {
         </label>
         ${this.tipo === 'compartido'
           ? html`<label>¿Con quién lo regalás?
-              <input required .value=${f.participantes} @input=${(e) => this.setForm('participantes', e.target.value)} placeholder="Nombres de quienes regalan juntos" />
+              <input required .value=${f.participantes} @input=${(e) => this.setForm('participantes', e.target.value)} placeholder="Nombres de las demás personas con las que regalás" />
             </label>`
           : ''}
         <label>Monto
@@ -459,7 +469,7 @@ class MnGiftList extends LitElement {
   dato(etiqueta, valor, clave) {
     return html`<div class="gl-dato">
       <div><span class="caps small">${etiqueta}</span><span class="v">${valor}</span></div>
-      <button type="button" class="gl-copy" @click=${() => this.copiar(valor, clave)}>${this.copiado === clave ? 'Copiado' : 'Copiar'}</button>
+      <button type="button" class="gl-copy" aria-label=${'Copiar ' + etiqueta} title="Copiar" @click=${() => this.copiar(valor, clave)}>${this.copiado === clave ? html`<span class="gl-copiado">✓</span>` : html`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons.copy}</svg>`}</button>
     </div>`;
   }
 
@@ -487,6 +497,7 @@ class MnGiftList extends LitElement {
           ? html`<p class="error">${s.msg && !s.msg.startsWith('El script') && !s.msg.startsWith('Google') && !s.msg.startsWith('No se pudo') ? s.msg : 'No pudimos subir el comprobante. Probá de nuevo.'}</p>
               ${location.search.includes('debug') ? html`<p class="debug">${s.msg}</p>` : ''}`
           : ''}
+        <button type="button" class="btn" ?disabled=${this.enviando} @click=${() => (this.paso = 3)}>Volver</button>
         <button type="button" class="btn fill" ?disabled=${s?.estado === 'subiendo' || this.enviando} @click=${this.yaHice}>${this.enviando ? 'Enviando…' : '¡Ya hice el regalo!'}</button>
       </div>
     `;
@@ -512,7 +523,7 @@ class MnGiftList extends LitElement {
         <div class="gl-inner gl-flow-inner">
           <div class="gl-card-head">
             <h2 class="caps title">Regalo para Mili y Nacho</h2>
-            ${this.paso < 4 ? html`<button type="button" class="gl-x" aria-label="Cerrar" @click=${() => (this.vista = 'carrito')}>×</button>` : ''}
+            ${this.paso < 5 ? html`<button type="button" class="gl-x" aria-label="Cerrar" @click=${() => (this.vista = 'carrito')}>×</button>` : ''}
           </div>
           ${this.paso < 5 ? this.estaciones() : ''}
           ${titulos[this.paso] ? html`<h3 class="gl-paso">${titulos[this.paso]}</h3>` : ''}

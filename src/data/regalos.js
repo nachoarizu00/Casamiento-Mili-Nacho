@@ -3,6 +3,7 @@
 export const DESTINOS = [
   {
     "id": "roma",
+    "fotos": [{ "src": "/dest-roma.webp", "alt": "Acuarela de este destino" }],
     "nombre": "Roma",
     "regalos": [
       {
@@ -64,6 +65,7 @@ export const DESTINOS = [
   },
   {
     "id": "asis",
+    "fotos": [{ "src": "/dest-asis.webp", "alt": "Acuarela de este destino" }],
     "nombre": "Asís",
     "regalos": [
       {
@@ -100,6 +102,7 @@ export const DESTINOS = [
   },
   {
     "id": "florencia-toscana",
+    "fotos": [{ "src": "/dest-florencia-toscana.webp", "alt": "Acuarela de este destino" }],
     "nombre": "Florencia y la Toscana",
     "regalos": [
       {
@@ -156,6 +159,7 @@ export const DESTINOS = [
   },
   {
     "id": "venecia",
+    "fotos": [{ "src": "/dest-venecia.webp", "alt": "Acuarela de este destino" }],
     "nombre": "Venecia",
     "regalos": [
       {
@@ -207,6 +211,7 @@ export const DESTINOS = [
   },
   {
     "id": "via-lattea",
+    "fotos": [{ "src": "/dest-via-lattea.webp", "alt": "Acuarela de este destino" }],
     "nombre": "Pragelato–Sestriere · Via Lattea",
     "regalos": [
       {
