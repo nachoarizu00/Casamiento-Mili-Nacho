@@ -100,6 +100,11 @@ export const DESTINOS = [
         "id": "roma-dos-noches-en-el-hotel-delle-nazioni-con-desayuno",
         "nombre": "Dos noches en el Hotel Delle Nazioni, con desayuno",
         "usd": 700
+      },
+      {
+        "id": "roma-tres-noches-en-el-hotel-delle-nazioni-con-desayuno-y-cena-para-2",
+        "nombre": "Tres noches en el Hotel Delle Nazioni, con desayuno y cena para 2",
+        "usd": 1250
       }
     ]
   },
@@ -254,6 +259,11 @@ export const DESTINOS = [
         "id": "florencia-toscana-tour-de-2-dias-por-la-toscana",
         "nombre": "Tour de 2 días por la Toscana",
         "usd": 800
+      },
+      {
+        "id": "florencia-toscana-fin-de-semana-en-una-villa-de-la-toscana-con-cena-y-traslado-privado",
+        "nombre": "Fin de semana en una villa de la Toscana, con cena y traslado privado",
+        "usd": 1500
       }
     ]
   },
@@ -418,6 +428,11 @@ export const DESTINOS = [
         "id": "via-lattea-pases-de-esqui-para-seis-dias-en-via-lattea",
         "nombre": "Pases de esquí para seis días en Via Lattea",
         "usd": 700
+      },
+      {
+        "id": "via-lattea-una-semana-de-esqui-en-el-club-med-todo-incluido",
+        "nombre": "Una semana de esquí en el Club Med, todo incluido",
+        "usd": 2000
       }
     ]
   }
