@@ -239,6 +239,11 @@ export const DESTINOS = [
         "id": "florencia-toscana-busqueda-de-trufas-con-perros-y-almuerzo-en",
         "nombre": "Búsqueda de trufas con almuerzo en la Toscana",
         "usd": 370
+      },
+      {
+        "id": "florencia-toscana-tour-de-2-dias-por-la-toscana",
+        "nombre": "Tour de 2 días por la Toscana",
+        "usd": 800
       }
     ]
   },
