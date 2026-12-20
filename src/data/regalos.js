@@ -42,6 +42,11 @@ export const DESTINOS = [
         "usd": 135
       },
       {
+        "id": "roma-tour-en-vespa-por-el-centro-historico-de-roma",
+        "nombre": "Tour en Vespa por el centro histórico de Roma",
+        "usd": 150
+      },
+      {
         "id": "roma-clase-de-fettuccine-ravioli-y-tiramisu",
         "nombre": "Clase de fettuccine, ravioli y tiramisú",
         "usd": 160
@@ -221,6 +226,11 @@ export const DESTINOS = [
         "usd": 250
       },
       {
+        "id": "florencia-toscana-paseo-por-el-arno-con-comida",
+        "nombre": "Paseo por el Arno con comida",
+        "usd": 250
+      },
+      {
         "id": "florencia-toscana-taller-de-fotografia-en-florencia",
         "nombre": "Taller de fotografía en Florencia",
         "usd": 270
@@ -281,6 +291,11 @@ export const DESTINOS = [
         "id": "venecia-taller-para-fabricar-nuestro-propio-vidrio-d",
         "nombre": "Taller para fabricar nuestro propio vidrio de Murano",
         "usd": 125
+      },
+      {
+        "id": "venecia-cena-sobre-el-canal",
+        "nombre": "Cena sobre el canal",
+        "usd": 150
       },
       {
         "id": "venecia-cena-veneciana-en-antiche-carampane",
@@ -372,6 +387,11 @@ export const DESTINOS = [
       {
         "id": "via-lattea-una-noche-en-el-club-med-de-pragelato-todo-incluido",
         "nombre": "Una noche en el Club Med de Pragelato, todo incluido",
+        "usd": 250
+      },
+      {
+        "id": "via-lattea-cena-de-fondue-en-un-refugio-de-montana",
+        "nombre": "Cena de fondue en un refugio de montaña",
         "usd": 250
       },
       {
