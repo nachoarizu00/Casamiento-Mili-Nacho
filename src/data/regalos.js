@@ -3,7 +3,12 @@
 export const DESTINOS = [
   {
     "id": "roma",
-    "fotos": [{ "src": "/dest-roma.webp", "alt": "Acuarela de este destino" }],
+    "fotos": [
+      {
+        "src": "/dest-roma.webp",
+        "alt": "Acuarela de este destino"
+      }
+    ],
     "nombre": "Roma",
     "regalos": [
       {
@@ -47,9 +52,34 @@ export const DESTINOS = [
         "usd": 170
       },
       {
+        "id": "roma-aperitivo-al-atardecer-en-una-terraza-de-roma",
+        "nombre": "Aperitivo al atardecer en una terraza de Roma",
+        "usd": 180
+      },
+      {
         "id": "roma-recorrido-en-bicicleta-electrica-por-la-via",
         "nombre": "Recorrido en bicicleta eléctrica por la Via Appia y las catacumbas",
         "usd": 190
+      },
+      {
+        "id": "roma-tour-gastronomico-por-trastevere",
+        "nombre": "Tour gastronómico por Trastevere",
+        "usd": 230
+      },
+      {
+        "id": "roma-paseo-en-vespa-por-roma-al-atardecer",
+        "nombre": "Paseo en Vespa por Roma al atardecer",
+        "usd": 270
+      },
+      {
+        "id": "roma-una-noche-en-el-hotel-delle-nazioni",
+        "nombre": "Una noche en el Hotel Delle Nazioni",
+        "usd": 300
+      },
+      {
+        "id": "roma-una-noche-en-el-hotel-delle-nazioni-con-cena-romantica",
+        "nombre": "Una noche en el Hotel Delle Nazioni, con cena romántica",
+        "usd": 350
       },
       {
         "id": "roma-recorrido-privado-por-roma-en-carrito-electr",
@@ -65,7 +95,12 @@ export const DESTINOS = [
   },
   {
     "id": "asis",
-    "fotos": [{ "src": "/dest-asis.webp", "alt": "Acuarela de este destino" }],
+    "fotos": [
+      {
+        "src": "/dest-asis.webp",
+        "alt": "Acuarela de este destino"
+      }
+    ],
     "nombre": "Asís",
     "regalos": [
       {
@@ -79,6 +114,11 @@ export const DESTINOS = [
         "usd": 140
       },
       {
+        "id": "asis-paseo-en-bicicleta-por-los-olivares-de-umbria",
+        "nombre": "Paseo en bicicleta por los olivares de Umbría",
+        "usd": 180
+      },
+      {
         "id": "asis-cena-en-la-locanda-del-cardinale-sobre-las-r",
         "nombre": "Cena en La Locanda del Cardinale, sobre las ruinas de una villa romana",
         "usd": 200
@@ -87,6 +127,16 @@ export const DESTINOS = [
         "id": "asis-excursion-al-pueblo-medieval-de-spello-en-ap",
         "nombre": "Excursión al pueblo medieval de Spello en Ape Calessino",
         "usd": 210
+      },
+      {
+        "id": "asis-degustacion-de-aceite-de-oliva-y-trufas-umbras",
+        "nombre": "Degustación de aceite de oliva y trufas umbras",
+        "usd": 270
+      },
+      {
+        "id": "asis-dia-en-perugia-centro-historico-y-chocolate",
+        "nombre": "Día en Perugia: centro histórico y chocolate",
+        "usd": 300
       },
       {
         "id": "asis-clase-de-cocina-de-umbria-en-casa-de-una-fam",
@@ -102,7 +152,12 @@ export const DESTINOS = [
   },
   {
     "id": "florencia-toscana",
-    "fotos": [{ "src": "/dest-florencia-toscana.webp", "alt": "Acuarela de este destino" }],
+    "fotos": [
+      {
+        "src": "/dest-florencia-toscana.webp",
+        "alt": "Acuarela de este destino"
+      }
+    ],
     "nombre": "Florencia y la Toscana",
     "regalos": [
       {
@@ -131,6 +186,16 @@ export const DESTINOS = [
         "usd": 175
       },
       {
+        "id": "florencia-toscana-desayunos-con-vista-en-el-hotel-roma",
+        "nombre": "Desayunos con vista en el Hotel Roma",
+        "usd": 180
+      },
+      {
+        "id": "florencia-toscana-atardecer-con-aperitivo-en-el-piazzale-michelangelo",
+        "nombre": "Atardecer con aperitivo en el Piazzale Michelangelo",
+        "usd": 200
+      },
+      {
         "id": "florencia-toscana-cena-en-la-historica-trattoria-buca-lapi",
         "nombre": "Cena en la histórica trattoria Buca Lapi",
         "usd": 210
@@ -146,6 +211,21 @@ export const DESTINOS = [
         "usd": 250
       },
       {
+        "id": "florencia-toscana-una-noche-en-el-hotel-roma-en-habitacion-con-vista",
+        "nombre": "Una noche en el Hotel Roma, en habitación con vista",
+        "usd": 250
+      },
+      {
+        "id": "florencia-toscana-taller-de-perfumeria-artesanal-en-florencia",
+        "nombre": "Taller de perfumería artesanal en Florencia",
+        "usd": 270
+      },
+      {
+        "id": "florencia-toscana-paseo-en-fiat-500-clasico-por-las-colinas-de-florencia",
+        "nombre": "Paseo en Fiat 500 clásico por las colinas de Florencia",
+        "usd": 300
+      },
+      {
         "id": "florencia-toscana-clase-privada-de-cocina-toscana",
         "nombre": "Clase privada de cocina toscana",
         "usd": 350
@@ -159,7 +239,12 @@ export const DESTINOS = [
   },
   {
     "id": "venecia",
-    "fotos": [{ "src": "/dest-venecia.webp", "alt": "Acuarela de este destino" }],
+    "fotos": [
+      {
+        "src": "/dest-venecia.webp",
+        "alt": "Acuarela de este destino"
+      }
+    ],
     "nombre": "Venecia",
     "regalos": [
       {
@@ -193,6 +278,31 @@ export const DESTINOS = [
         "usd": 170
       },
       {
+        "id": "venecia-desayuno-con-vista-en-el-hotel-rialto",
+        "nombre": "Desayuno con vista en el Hotel Rialto",
+        "usd": 180
+      },
+      {
+        "id": "venecia-recorrido-de-cicchetti-y-vinos-por-los-bares-de-venecia",
+        "nombre": "Recorrido de cicchetti y vinos por los bares de Venecia",
+        "usd": 230
+      },
+      {
+        "id": "venecia-una-noche-en-el-hotel-rialto",
+        "nombre": "Una noche en el Hotel Rialto",
+        "usd": 250
+      },
+      {
+        "id": "venecia-cena-de-mariscos-frente-a-la-laguna",
+        "nombre": "Cena de mariscos frente a la laguna",
+        "usd": 300
+      },
+      {
+        "id": "venecia-una-noche-en-el-hotel-rialto-con-cena-frente-al-gran-canal",
+        "nombre": "Una noche en el Hotel Rialto, con cena frente al Gran Canal",
+        "usd": 340
+      },
+      {
         "id": "venecia-una-noche-de-opera-en-el-teatro-la-fenice",
         "nombre": "Una noche de ópera en el Teatro La Fenice",
         "usd": 345
@@ -211,7 +321,12 @@ export const DESTINOS = [
   },
   {
     "id": "via-lattea",
-    "fotos": [{ "src": "/dest-via-lattea.webp", "alt": "Acuarela de este destino" }],
+    "fotos": [
+      {
+        "src": "/dest-via-lattea.webp",
+        "alt": "Acuarela de este destino"
+      }
+    ],
     "nombre": "Pragelato–Sestriere · Via Lattea",
     "regalos": [
       {
@@ -230,14 +345,39 @@ export const DESTINOS = [
         "usd": 115
       },
       {
+        "id": "via-lattea-chocolate-caliente-y-vin-brule-con-vista-a-los-alpes",
+        "nombre": "Chocolate caliente y vin brulé con vista a los Alpes",
+        "usd": 180
+      },
+      {
         "id": "via-lattea-cena-en-un-refugio-con-traslado-en-vehiculo",
         "nombre": "Cena en un refugio con traslado en vehículo de nieve",
         "usd": 200
       },
       {
+        "id": "via-lattea-masaje-en-pareja-despues-de-esquiar",
+        "nombre": "Masaje en pareja después de esquiar",
+        "usd": 230
+      },
+      {
+        "id": "via-lattea-una-noche-en-el-club-med-de-pragelato-todo-incluido",
+        "nombre": "Una noche en el Club Med de Pragelato, todo incluido",
+        "usd": 250
+      },
+      {
         "id": "via-lattea-tres-horas-de-clases-privadas-de-esqui-para",
         "nombre": "Tres horas de clases privadas de esquí para los dos",
         "usd": 280
+      },
+      {
+        "id": "via-lattea-dia-de-esqui-con-guia-por-la-via-lattea",
+        "nombre": "Día de esquí con guía por la Via Lattea",
+        "usd": 300
+      },
+      {
+        "id": "via-lattea-dos-noches-en-el-club-med-de-pragelato-todo-incluido",
+        "nombre": "Dos noches en el Club Med de Pragelato, todo incluido",
+        "usd": 340
       },
       {
         "id": "via-lattea-alquiler-de-esquies-botas-y-cascos-durante-s",
