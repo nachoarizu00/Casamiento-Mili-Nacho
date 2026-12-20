@@ -38,9 +38,12 @@ export const config = {
 
   gifts: {
     note: 'El mejor regalo es que puedan venir y estar con nosotros.\nSi además quisieran ayudarnos con nuestras próximas aventuras, como nuestra luna de miel, les compartimos nuestros datos acá abajo',
+    boton: 'Ir a lista de regalos',
+    intro: 'Nuestro mejor regalo es compartir este día con ustedes. Si además quieren regalarnos algo, los invitamos a ser parte de nuestra luna de miel por Italia.',
+    usdToArs: 1630, // 1 USD = 1630 pesos. Se puede actualizar acá en cualquier momento.
     accounts: [
-      { label: 'Cuenta en pesos', alias: 'NACHOYMILI.ARS' },
-      { label: 'Cuenta en dólares', alias: 'NACHOYMILI.USD' },
+      { label: 'Cuenta en pesos', moneda: 'ARS', banco: 'Banco Galicia', tipo: 'Caja de ahorro en pesos', alias: 'nachoymili.pesos', cbu: '0070327530004087292111' },
+      { label: 'Cuenta en dólares', moneda: 'USD', banco: 'Banco Galicia', tipo: 'Caja de ahorro en dólares', alias: 'nachoymili.USD', cbu: '0070327531004037475118' },
     ],
   },
 

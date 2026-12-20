@@ -18,6 +18,7 @@ class MnGifts extends Section {
       <section id="regalos">
         <h2 class="caps title">Regalos</h2>
         <p class="note">${c.gifts.note}</p>
+        <a class="big-btn" href="#regalos-lista">${c.gifts.boton}</a>
         <div class="accounts">
           ${c.gifts.accounts.map(
             (a) => html`
